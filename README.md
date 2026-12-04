@@ -19,12 +19,10 @@ Estudo Técnico em Informática e estou construindo minha base em desenvolviment
 
 ## Tecnologias
 
-| Tecnologia | Experiência |
-| --- | --- |
-| **HTML**<br><img src="html-sem-fundo.png" width="64" alt="HTML"> | Projetos práticos |
-| **CSS**<br><img src="csssymbol.png" width="64" alt="CSS"> | Projetos práticos |
-| **JavaScript**<br><img src="JavaScript-Symbol.png" width="64" alt="JavaScript"> | Projetos práticos |
-| **APIs e Banco de dados**<br><img src="bancodedados-symbol.webp" width="64" alt="Banco de dados"> | Em aprendizado |
+| HTML | CSS | JavaScript | APIs e Banco de dados |
+| :---: | :---: | :---: | :---: |
+| <img src="html-sem-fundo.png" width="64" alt="HTML"> | <img src="csssymbol.png" width="64" alt="CSS"> | <img src="JavaScript-Symbol.png" width="64" alt="JavaScript"> | <img src="bancodedados-symbol.webp" width="64" alt="Banco de dados"> |
+| Projetos práticos | Projetos práticos | Projetos práticos | Em aprendizado |
 
 ## Objetivos
 
