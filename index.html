@@ -213,6 +213,69 @@
         border-radius: 8px;
       }
 
+      .project-image img {
+        cursor: zoom-in;
+        transition: transform 0.2s ease;
+      }
+
+      .project-image img:hover {
+        transform: scale(1.025);
+      }
+
+      .image-lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        display: grid;
+        place-items: center;
+        padding: 32px;
+        background: rgb(0 0 0 / 92%);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.2s ease, visibility 0.2s ease;
+      }
+
+      .image-lightbox.is-open {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .image-lightbox img {
+        display: block;
+        max-width: min(1100px, 94vw);
+        max-height: 86vh;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        border: 1px solid #594047;
+        border-radius: 12px;
+        box-shadow: 0 24px 80px #000b;
+        cursor: zoom-out;
+      }
+
+      .lightbox-close {
+        position: absolute;
+        top: 18px;
+        right: 22px;
+        width: 44px;
+        height: 44px;
+        border: 1px solid #594047;
+        border-radius: 50%;
+        background: #1c1c1c;
+        color: white;
+        font-size: 1.6rem;
+        line-height: 1;
+        cursor: pointer;
+      }
+
+      .lightbox-close:hover {
+        background: var(--accent2);
+      }
+
+      body.lightbox-open {
+        overflow: hidden;
+      }
+
       .backend-preview span {
         max-width: 100%;
         overflow-wrap: anywhere;
@@ -569,5 +632,49 @@
         Desenvolvido por <strong>Matheus Moura</strong> · <a href="https://github.com/matheusmoura198" target="_blank" rel="noopener noreferrer">GitHub</a> · 
       </div>
     </footer>
+    <div class="image-lightbox" id="imageLightbox" role="dialog" aria-modal="true" aria-label="Visualização ampliada da imagem">
+      <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Fechar imagem ampliada">&times;</button>
+      <img id="lightboxImage" src="" alt="">
+    </div>
+    <script>
+      (() => {
+        const lightbox = document.getElementById("imageLightbox");
+        const enlargedImage = document.getElementById("lightboxImage");
+        const closeButton = document.getElementById("lightboxClose");
+        let previouslyFocused = null;
+
+        function closeLightbox() {
+          lightbox.classList.remove("is-open");
+          document.body.classList.remove("lightbox-open");
+          enlargedImage.src = "";
+          if (previouslyFocused) previouslyFocused.focus();
+        }
+
+        document.querySelectorAll(".project-image img").forEach((image) => {
+          image.addEventListener("click", () => {
+            previouslyFocused = image;
+            enlargedImage.src = image.currentSrc || image.src;
+            enlargedImage.alt = image.alt;
+            lightbox.classList.add("is-open");
+            document.body.classList.add("lightbox-open");
+            closeButton.focus();
+          });
+        });
+
+        closeButton.addEventListener("click", closeLightbox);
+
+        lightbox.addEventListener("click", (event) => {
+          if (event.target === lightbox || event.target === enlargedImage) {
+            closeLightbox();
+          }
+        });
+
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && lightbox.classList.contains("is-open")) {
+            closeLightbox();
+          }
+        });
+      })();
+    </script>
   </body>
 </html>
